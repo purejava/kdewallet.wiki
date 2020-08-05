@@ -1,12 +1,14 @@
 # Welcome to the kdewallet wiki!
 The wiki provides some additional information about kdewallet.
 
-# Related projects
-
-# Compatibility 
-
+# Compatibility
+The KDE wallet functionality itself is provided by the kwallet back-end. This table lists, which version of kdewallet matches which version of kwallet, e.g. implements / deprecates features of kwallet.
+kdewallet | kwallet | Changelog | Backwards-compatible to v5.71.0
+--- | ------ | ----------- | -----------
+1.1.0 | v5.72.0   | Introduce three new methods that return all "entries" in a folder. | ✅ 
+1.0.0  | v5.71.0  | |
 # API description
-
+For the full API description, please read the [KWallet API JavaDoc](https://github.com/purejava/kdewallet/blob/master/src/main/java/org/kde/KWallet.java).
 # Testing kdewallet
 Creating a new wallet presents a dialog / wizard to create the wallet.
 
