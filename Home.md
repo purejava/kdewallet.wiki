@@ -5,6 +5,7 @@ The wiki provides some additional information about kdewallet.
 The KDE wallet functionality itself is provided by the kwallet back-end. This table lists, which version of kdewallet matches which version of kwallet, e.g. implements / deprecates features of kwallet.
 kdewallet | kwallet | Changelog | Backwards-compatible to v5.71.0
 --- | ------ | ----------- | -----------
+1.1.1 | v5.74.0   | <ul><li>Improve log messages</li><li>Fix availability check for kwallet deamon</li></ul> | ✅ 
 1.1.0 | v5.73.0   | <ul><li>Introduce three new methods that return all "entries" in a folder</li><li>Adopt MessageHandler improvements from secret-service 1.1.0 ([#1](https://github.com/purejava/kdewallet/issues/1))</li></ul> | ✅ 
 1.0.1  | v5.71.0  | Depend on dbus-java 3.2.3, that fixes issues when dealing with multiple signals of the same name but different signatures ([#110](https://github.com/hypfvieh/dbus-java/pull/110)) | ✅ 
 1.0.0  | v5.71.0  | |
