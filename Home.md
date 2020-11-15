@@ -21,6 +21,14 @@ This release introduces three new methods as a replacement for `readEntryList`, 
 
 # Signal handling
 ## From kdewallet 1.2.0
+D-Bus signals are emitted on every change to a wallet, e.g. when it's opened asynchronously, closed etc..
+Signal handling in ‪kdewallet does work well, but could be improved in some regards:
+- the `SignalHandler#await` method keeps the running application in a loop and waits for the signal to listen for until the signal was emitted or a timeout is reached 
+- you cannot await a signal and execute the code that emits the signal afterwards
+- the `SignalHandler` does not support to catch signals asynchronously
+
+kdewallet 1.2.0 solves this by providing a re-designed `SignalHandler` to handle signals asynchronously and make `SignalHandler` more robust against timed out D-Bus calls.
+
 The signal handling was re-written to follow the PropertyChangeListener pattern. It decouples the kdewallet code from applications code using the kdewallet lib and works **truly asynchronously**. As kdewallet emits quite a number of signals on everything that is happening on the D-Bus with kdewallet, **a simple method** in the applications code is enough to handle these signals:
 ```java
 wallet.getSignalHandler().addPropertyChangeListener(this);
