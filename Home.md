@@ -5,6 +5,7 @@ The wiki provides some additional information about kdewallet.
 The KDE wallet functionality itself is provided by the kwallet back-end. This table lists, which version of kdewallet matches which version of kwallet, e.g. implements / deprecates features of kwallet.
 kdewallet | kwallet | Changelog | Backwards-compatible to v5.71.0
 --- | ------ | ----------- | -----------
+1.2.0 | v5.76.0   | <ul><li>Complete re-design of the SignalHandler to handle signals asynchronously and make it more robust against timed out D-Bus calls</li><li>Improve log messages</li></ul> | ✅ 
 1.1.1 | v5.74.0   | <ul><li>Improve log messages</li><li>Fix availability check for kwallet deamon</li></ul> | ✅ 
 1.1.0 | v5.73.0   | <ul><li>Introduce three new methods that return all "entries" in a folder</li><li>Adopt MessageHandler improvements from secret-service 1.1.0 ([#1](https://github.com/purejava/kdewallet/issues/1))</li></ul> | ✅ 
 1.0.1  | v5.71.0  | Depend on dbus-java 3.2.3, that fixes issues when dealing with multiple signals of the same name but different signatures ([#110](https://github.com/hypfvieh/dbus-java/pull/110)) | ✅ 
@@ -12,8 +13,63 @@ kdewallet | kwallet | Changelog | Backwards-compatible to v5.71.0
 # API description
 For the full API description, please read the [KWallet API JavaDoc](https://github.com/purejava/kdewallet/blob/master/src/main/java/org/kde/KWallet.java).
 
+## kdewallet 1.2.0 - asynchronous signal handling
+This release introduces asynchronous signal handling, [see below](https://github.com/purejava/kdewallet/wiki/Home/_edit#from-kdewallet-120).
+
 ## kdewallet 1.1.0 - `entriesList`, `mapList` and `passwordList`
 This release introduces three new methods as a replacement for `readEntryList`, `readMapList` and `readPasswordList`. The latter basically allow "*" as a wildcard to get a list of all the "entries" in a folder. Therefore the new methods were added, to get rid of regular expression usage for matching a certain pattern.
+
+# Signal handling
+## From kdewallet 1.2.0
+The signal handling was re-written to follow the PropertyChangeListener pattern. It decouples the kdewallet code from applications code using the kdewallet lib and works **truly asynchronously**. As kdewallet emits quite a number of signals on everything that is happening on the D-Bus with kdewallet, **a simple method** in the applications code is enough to handle these signals:
+```java
+wallet.getSignalHandler().addPropertyChangeListener(this);
+
+...
+
+@Override
+public void propertyChange(PropertyChangeEvent event) {
+	switch (event.getPropertyName()) {
+        	case "KWallet.walletAsyncOpened":
+			...;
+		default:
+			...;
+	}
+}
+```
+
+## Up to kdewallet 1.1.1
+Fetching and handling of D-Bus signals can be done with the `await` method. **Please note, that the `await` method got deprecated with kdewallet 1.2.1 and will be removed in future versions.**
+```java
+wallet.openAsync(Static.DEFAULT_WALLET, 0, APP_NAME, false);
+wallet.getSignalHandler().await(KWallet.walletAsyncOpened.class, Static.ObjectPaths.SECRETS, () -> null);
+handle = wallet.getSignalHandler().getLastHandledSignal(KWallet.walletAsyncOpened.class, Static.ObjectPaths.SECRETS).handle;
+```
+Please note, that order is important here: you cannot use the `getLastHandledSignal` method before the `await` method.
+
+## Different `walletClosed` signals
+Pay attention to the `walletClosed` signals.
+
+There are two `walletClosed` signals, that get emitted every time a wallet is closed. They are defined as follows:
+```xml
+<signal name="walletClosed">
+  <arg name="wallet" type="s" direction="out"/>
+</signal>
+<signal name="walletClosed">
+  <arg name="handle" type="i" direction="out"/>
+</signal>
+```
+
+This is what dbus-monitor tells about them:
+```log
+signal time=1594906367.214555 sender=:1.79 -> destination=(null destination) serial=16981 path=/modules/kwalletd5; interface=org.kde.KWallet; member=walletClosed
+   int32 1765833520
+signal time=1594906367.214570 sender=:1.79 -> destination=(null destination) serial=16982 path=/modules/kwalletd5; interface=org.kde.KWallet; member=walletClosed
+   string "kdewallet"
+```
+You can either listen on / catch `walletClosed` (contains the name of the closed wallet) or `walletClosedInt` (contains the handle of the closed wallet), but not both at the same time.
+
+See [issue #110 @ dbus-java](https://github.com/hypfvieh/dbus-java/issues/110).
 
 # Testing kdewallet
 Creating a new wallet presents a dialog / wizard to create the wallet.
