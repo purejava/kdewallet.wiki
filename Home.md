@@ -10,7 +10,8 @@ kdewallet | kwallet | Changelog | Backwards-compatible to v5.71.0
 1.1.0 | v5.73.0   | <ul><li>Introduce three new methods that return all "entries" in a folder</li><li>Adopt MessageHandler improvements from secret-service 1.1.0 ([#1](https://github.com/purejava/kdewallet/issues/1))</li></ul> | ✅ 
 1.0.1  | v5.71.0  | Depend on dbus-java 3.2.3, that fixes issues when dealing with multiple signals of the same name but different signatures ([#110](https://github.com/hypfvieh/dbus-java/pull/110)) | ✅ 
 1.0.0  | v5.71.0  | |
-There are in-between releases of kwallet, that are not mentioned in the table above. These do not introduce any new functionality or change the API and hence do not make a new release of kdewallet necessary. These are v5.72.0, v5.75.0 and v5.77.0.
+
+There are in-between releases of kwallet, that are not mentioned in the table above. These do not introduce any new functionality or change the API and hence do not make a new release of kdewallet necessary. These kwallet releases are v5.72.0, v5.75.0 and v5.77.0.
 # API description
 For the full API description, please read the [KWallet API JavaDoc](https://github.com/purejava/kdewallet/blob/master/src/main/java/org/kde/KWallet.java).
 
