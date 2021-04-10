@@ -57,7 +57,7 @@ handle = wallet.getSignalHandler().getLastHandledSignal(KWallet.walletAsyncOpene
 ```
 Please note, that order is important here: you cannot use the `getLastHandledSignal` method before the `await` method.
 
-## Different `walletClosed` signals
+## Different `walletClosed` signals (until **kdewallet 1.2.0**)
 Pay attention to the `walletClosed` signals.
 
 There are two `walletClosed` signals, that get emitted every time a wallet is closed. They are defined as follows:
