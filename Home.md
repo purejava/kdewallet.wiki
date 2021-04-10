@@ -60,7 +60,7 @@ Please note, that order is important here: you cannot use the `getLastHandledSig
 ## Different `walletClosed` signals (until **kdewallet 1.2.0**)
 Pay attention to the `walletClosed` signals.
 
-There are two `walletClosed` signals, that get emitted every time a wallet is closed. They are defined as follows:
+There are two `walletClosed` signals, that get emitted by kwallet every time a wallet is closed. They are defined as follows:
 ```xml
 <signal name="walletClosed">
   <arg name="wallet" type="s" direction="out"/>
@@ -77,9 +77,18 @@ signal time=1594906367.214555 sender=:1.79 -> destination=(null destination) ser
 signal time=1594906367.214570 sender=:1.79 -> destination=(null destination) serial=16982 path=/modules/kwalletd5; interface=org.kde.KWallet; member=walletClosed
    string "kdewallet"
 ```
-You can either listen on / catch `walletClosed` (contains the name of the closed wallet) or `walletClosedInt` (contains the handle of the closed wallet), but not both at the same time.
+With kdewallet you can either listen on / catch `walletClosed` (contains the name of the closed wallet) or `walletClosedInt` (contains the handle of the closed wallet), but not both at the same time.
 
 See [issue #110 @ dbus-java](https://github.com/hypfvieh/dbus-java/issues/110).
+
+Since kwallet v5.81.0 a new signal `walletClosedId` was introduced that is defined as `walletClosed` (the one that contains the handle of the closed wallet):
+```xml
+<signal name="walletClosedId">
+  <arg name="handle" type="i" direction="out"/>
+</signal>
+```
+
+`walletClosed` (containing the handle of the closed wallet) has been deprecated and will be removed in future versions of kwallet in favor of `walletClosedId`. So with kwallet v5.81.0 the underlying kwallet provides two different names for the two `walletClosed` signals.
 
 # Testing kdewallet
 Creating a new wallet presents a dialog / wizard to create the wallet.
