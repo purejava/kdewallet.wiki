@@ -16,7 +16,7 @@ There are in-between releases of kwallet, that are not mentioned in the table ab
 For the full API description, please read the [KWallet API JavaDoc](https://github.com/purejava/kdewallet/blob/master/src/main/java/org/kde/KWallet.java).
 
 ## kdewallet 1.2.0 - asynchronous signal handling
-This release introduces asynchronous signal handling, [see below](https://github.com/purejava/kdewallet/wiki/Home/_edit#from-kdewallet-120).
+This release introduces asynchronous signal handling, [see below](https://github.com/purejava/kdewallet/wiki#from-kdewallet-120).
 
 ## kdewallet 1.1.0 - `entriesList`, `mapList` and `passwordList`
 This release introduces three new methods as a replacement for `readEntryList`, `readMapList` and `readPasswordList`. The latter basically allow "*" as a wildcard to get a list of all the "entries" in a folder. Therefore the new methods were added, to get rid of regular expression usage for matching a certain pattern.
