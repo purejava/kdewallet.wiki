@@ -5,6 +5,7 @@ The wiki provides some additional information about kdewallet.
 The KDE wallet functionality itself is provided by the kwallet back-end. This table lists, which version of kdewallet matches which version of kwallet, e.g. implements / deprecates features of kwallet.
 kdewallet | kwallet | Changelog | Backwards-compatible to v5.71.0
 --- | ------ | ----------- | -----------
+1.2.1 | v5.80.0   | <ul><li>Update maven dependencies</li><li>Move to Java 11</li><li>Depend on dbus-java 3.3.0: DBusConnection.getConnection(DBusBusType _bustype) will no longer throw RuntimeException but DBusConnectionException if something went wrong establishing DBus connection ([#128](https://github.com/hypfvieh/dbus-java/issues/128))</li></ul> | ✅ 
 1.2.0 | v5.76.0   | <ul><li>Complete re-design of the SignalHandler to handle signals asynchronously and make it more robust against timed out D-Bus calls</li><li>Improve log messages</li></ul> | ✅ 
 1.1.1 | v5.74.0   | <ul><li>Improve log messages</li><li>Fix availability check for kwallet deamon</li></ul> | ✅ 
 1.1.0 | v5.73.0   | <ul><li>Introduce three new methods that return all "entries" in a folder</li><li>Adopt MessageHandler improvements from secret-service 1.1.0 ([#1](https://github.com/purejava/kdewallet/issues/1))</li></ul> | ✅ 
@@ -57,7 +58,7 @@ handle = wallet.getSignalHandler().getLastHandledSignal(KWallet.walletAsyncOpene
 ```
 Please note, that order is important here: you cannot use the `getLastHandledSignal` method before the `await` method.
 
-## Different `walletClosed` signals (until **kdewallet 1.2.0**)
+## Different `walletClosed` signals (until **kdewallet 1.2.1**)
 Pay attention to the `walletClosed` signals.
 
 There are two `walletClosed` signals, that get emitted by kwallet every time a wallet is closed. They are defined as follows:
