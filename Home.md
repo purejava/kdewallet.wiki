@@ -89,7 +89,7 @@ Since kwallet v5.81.0 a new signal `walletClosedId` was introduced that is defin
 </signal>
 ```
 
-`walletClosed` (containing the handle of the closed wallet) has been deprecated and will be removed in future versions of kwallet in favor of `walletClosedId`. So with kwallet v5.81.0 the underlying kwallet provides two different names for the two `walletClosed` signals.
+`walletClosed` (containing the handle of the closed wallet) has been deprecated and will be removed in future versions of kwallet in favor of `walletClosedId`. So with kwallet v5.81.0 the underlying kwallet provides two different signals: `walletClosed` and `walletClosedId` and it's possible to listen on both of them at the same time.
 
 # Testing kdewallet
 Creating a new wallet presents a dialog / wizard to create the wallet.
