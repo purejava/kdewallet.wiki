@@ -82,7 +82,7 @@ With kdewallet you can either listen on / catch `walletClosed` (contains the nam
 
 See [issue #110 @ dbus-java](https://github.com/hypfvieh/dbus-java/issues/110).
 
-Since kwallet v5.81.0 a new signal `walletClosedId` was introduced that is defined as `walletClosed` (the one that contains the handle of the closed wallet):
+Since kwallet v5.81.0 a new signal `walletClosedId` was introduced that is defined the same way as `walletClosed` (the one that contains the handle of the closed wallet):
 ```xml
 <signal name="walletClosedId">
   <arg name="handle" type="i" direction="out"/>
