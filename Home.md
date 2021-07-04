@@ -5,6 +5,7 @@ The wiki provides some additional information about kdewallet.
 The KDE wallet functionality itself is provided by the kwallet back-end. This table lists, which version of kdewallet matches which version of kwallet, e.g. implements / deprecates features of kwallet.
 kdewallet | kwallet | Changelog | Backwards-compatible to v5.71.0
 --- | ------ | ----------- | -----------
+1.2.3 | v5.83.0   | <ul><li>Fix open methods (see [2eb555b](https://github.com/purejava/kdewallet/commit/2eb555b98076e109144f2580dc6d0471588eda52))</li></ul> | ✅ 
 1.2.2 | v5.81.0   | <ul><li>Introduce new walletClosedId signal</li></ul> | ✅ 
 1.2.1 | v5.80.0   | <ul><li>Update maven dependencies</li><li>Move to Java 11</li><li>Depend on dbus-java 3.3.0: DBusConnection.getConnection(DBusBusType _bustype) will no longer throw RuntimeException but DBusConnectionException if something went wrong establishing DBus connection ([#128](https://github.com/hypfvieh/dbus-java/issues/128))</li></ul> | ✅ 
 1.2.0 | v5.76.0   | <ul><li>Complete re-design of the SignalHandler to handle signals asynchronously and make it more robust against timed out D-Bus calls</li><li>Improve log messages</li></ul> | ✅ 
