@@ -3,6 +3,7 @@ The wiki provides some additional information about kdewallet.
 
 # Compatibility
 The KDE wallet functionality itself is provided by the kwallet back-end. This table lists, which version of kdewallet matches which version of kwallet, e.g. implements / deprecates features of kwallet.
+
 kdewallet | kwallet | Changelog | Backwards-compatible to v5.71.0
 --- | ------ | ----------- | -----------
 1.2.3 | v5.83.0   | <ul><li>Fix open methods (see [2eb555b](https://github.com/purejava/kdewallet/commit/2eb555b98076e109144f2580dc6d0471588eda52))</li></ul> | ✅ 
