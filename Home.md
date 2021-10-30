@@ -6,6 +6,7 @@ The KDE wallet functionality itself is provided by the kwallet back-end. This ta
 
 kdewallet | kwallet | Changelog | Backwards-compatible to v5.71.0
 --- | ------ | ----------- | -----------
+1.2.4 | v5.87.0   | <ul><li>Code improvements</li><li>Handle null returned by MessageHandler.send ([#2](https://github.com/purejava/kdewallet/issues/2))</li><li>Move to Java 17</li><li>Update maven dependencies</li></ul> | ✅ 
 1.2.3 | v5.83.0   | <ul><li>Fix open methods (see [2eb555b](https://github.com/purejava/kdewallet/commit/2eb555b98076e109144f2580dc6d0471588eda52))</li></ul> | ✅ 
 1.2.2 | v5.81.0   | <ul><li>Introduce new walletClosedId signal</li></ul> | ✅ 
 1.2.1 | v5.80.0   | <ul><li>Update maven dependencies</li><li>Move to Java 11</li><li>Depend on dbus-java 3.3.0: DBusConnection.getConnection(DBusBusType _bustype) will no longer throw RuntimeException but DBusConnectionException if something went wrong establishing DBus connection ([#128](https://github.com/hypfvieh/dbus-java/issues/128))</li></ul> | ✅ 
