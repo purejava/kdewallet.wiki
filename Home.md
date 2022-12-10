@@ -6,7 +6,7 @@ The KDE wallet functionality itself is provided by the kwallet back-end. This ta
 
 kdewallet | kwallet | Changelog | Backwards-compatible to v5.71.0
 --- | ------ | ----------- | -----------
-1.2.8 | v5.100.0  | <ul><li>Update to dbus-java 4.2.1</li><li>Update maven dependencies</li><li>Move to Java 19</li><li>Update github actions</li></ul> | ✅ 
+1.2.8 | v5.101.0  | <ul><li>Update to dbus-java 4.2.1</li><li>Update maven dependencies</li><li>Move to Java 19</li><li>Update github actions</li></ul> | ✅ 
 1.2.7 | v5.94.0   | <ul><li>Update to dbus-java 4.1.0</li></ul> | ✅ 
 1.2.6 | v5.89.0   | <ul><li>Fix handling of values gt 63 characters in helper class ([#4](https://github.com/purejava/kdewallet/issues/4))</li></ul> | ✅ 
 1.2.5 | v5.89.0   | <ul><li>Depend on dbus-java 4.4.0 with native-unixsocket and hence use Java 16+ native support for Unix Domain Sockets</li><li>Update maven dependencies</li></ul> | ✅ 
@@ -20,7 +20,7 @@ kdewallet | kwallet | Changelog | Backwards-compatible to v5.71.0
 1.0.1  | v5.71.0  | Depend on dbus-java 3.2.3, that fixes issues when dealing with multiple signals of the same name but different signatures ([#110](https://github.com/hypfvieh/dbus-java/pull/110)) | ✅ 
 1.0.0  | v5.71.0  | |
 
-There are in-between releases of kwallet, that are not mentioned in the table above. These do not introduce any new functionality or change the API and hence do not make a new release of kdewallet necessary. These kwallet releases are v5.72.0, v5.75.0, v5.77.0 to v5.79.0, v5.82.0 and v5.84.0 to v5.100.0.
+There are in-between releases of kwallet, that are not mentioned in the table above. These do not introduce any new functionality or change the API and hence do not make a new release of kdewallet necessary. These kwallet releases are v5.72.0, v5.75.0, v5.77.0 to v5.79.0, v5.82.0 and v5.84.0 to v5.101.0.
 
 Additional information on the kwallet releases mentioned above is available at the [KDE Announcements](https://kde.org/announcements/). Look for "KDE Ships Frameworks x.xx.x".
 # API description
