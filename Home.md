@@ -6,6 +6,7 @@ The KDE wallet functionality itself is provided by the kwallet back-end. This ta
 
 kdewallet | kwallet | Changelog | Backwards-compatible to v5.71.0
 --- | ------ | ----------- | -----------
+1.3.3 | v5.111.0  | <ul><li>Update to dbus-java 4.3.1</li><li>Update maven dependencies</li></ul> | ✅ 
 1.3.2 | v5.108.0  | <ul><li>Remove unneeded removing the `SignalHandler` from the connection on shutdown ([#3020](https://github.com/cryptomator/cryptomator/issues/3020))</li><li>Update maven dependencies</li></ul> | ✅ 
 1.3.1 | v5.106.0  | <ul><li>Move D-Bus interface `KWallet` to `org.purejava.kwallet` to avoid 'split jar' problem</li><li>Update maven dependencies</li></ul> | ✅ 
 1.3.0 | v5.105.0  | <ul><li>Update to dbus-java 4.3.0</li><li>Add module-info.java to avoid 'split jar' problems</li><li>Update maven dependencies</li></ul> | ✅ 
