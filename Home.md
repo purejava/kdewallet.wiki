@@ -6,6 +6,7 @@ The KDE wallet functionality itself is provided by the kwallet back-end. This ta
 
 kdewallet | kwallet | Changelog | Backwards-compatible to v5.71.0
 --- | ------ | ----------- | -----------
+1.4.0 | v5.113.0 / v5.246.0 | <ul><li>Compatibility to KWallet Framework 6</li><li>Update maven dependencies</li><li>Update github workflow actions</li></ul> | ✅ 
 1.3.3 | v5.111.0  | <ul><li>Update to dbus-java 4.3.1</li><li>Update maven dependencies</li></ul> | ✅ 
 1.3.2 | v5.108.0  | <ul><li>Remove unneeded removing the `SignalHandler` from the connection on shutdown ([#3020](https://github.com/cryptomator/cryptomator/issues/3020))</li><li>Update maven dependencies</li></ul> | ✅ 
 1.3.1 | v5.106.0  | <ul><li>Move D-Bus interface `KWallet` to `org.purejava.kwallet` to avoid 'split jar' problem</li><li>Update maven dependencies</li></ul> | ✅ 
@@ -24,7 +25,9 @@ kdewallet | kwallet | Changelog | Backwards-compatible to v5.71.0
 1.0.1  | v5.71.0  | Depend on dbus-java 3.2.3, that fixes issues when dealing with multiple signals of the same name but different signatures ([#110](https://github.com/hypfvieh/dbus-java/pull/110)) | ✅ 
 1.0.0  | v5.71.0  | |
 
-There are in-between releases of kwallet, that are not mentioned in the table above. These do not introduce any new functionality or change the API and hence do not make a new release of kdewallet necessary. These kwallet releases are v5.72.0, v5.75.0, v5.77.0 to v5.79.0, v5.82.0 and v5.84.0 to v5.112.0.
+There are in-between releases of kwallet, that are not mentioned in the table above. These do not introduce any new functionality or change the API and hence do not make a new release of kdewallet necessary. These kwallet releases are v5.72.0, v5.75.0, v5.77.0 to v5.79.0, v5.82.0 and v5.84.0 to v5.113.0 as well as v5.246.0.
+
+Starting with release 1.4.0, kdewallet is compatible to kwallet framework 5 (as before) and kwallet framework 6 too.
 
 Additional information on the kwallet releases mentioned above is available at the [KDE Announcements](https://kde.org/announcements/). Look for "KDE Ships Frameworks x.xx.x".
 # API description
