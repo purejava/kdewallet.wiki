@@ -6,6 +6,7 @@ The KDE wallet functionality itself is provided by the kwallet back-end. This ta
 
 kdewallet | kwallet | Changelog | Backwards-compatible to v5.71.0
 --- | ------ | ----------- | -----------
+1.6.0 | v5.246.0 / v6.12.0 | <ul><li>Code improvements</li><li>Update to dbus-java 5.1.1</li><li>Change build system to Gradle</li><li>Update gradle dependencies</li></ul> | ✅ 
 1.5.1 | v5.246.0 / v6.4.0 | <ul><li>Update to dbus-java 5.1.0</li><li>Update maven dependencies</li></ul> | ✅ 
 1.5.0 | v5.114.0 / v5.248.0 | <ul><li>Update to dbus-java 5.0.0</li><li>Update maven dependencies</li></ul> | ✅ 
 1.4.0 | v5.113.0 / v5.246.0 | <ul><li>Compatibility to KWallet Framework 6</li><li>Update maven dependencies</li><li>Update github workflow actions</li></ul> | ✅ 
