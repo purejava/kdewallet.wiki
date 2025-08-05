@@ -34,7 +34,7 @@ Starting with release 1.4.0, kdewallet is compatible to kwallet framework 5 (as 
 
 Additional information on the kwallet releases mentioned above is available at the [KDE Announcements](https://kde.org/announcements/). Look for "KDE Ships Frameworks x.xx.x".
 # API description
-For the full API description, please read the [KWallet API JavaDoc](https://github.com/purejava/kdewallet/blob/master/src/main/java/org/kde/KWallet.java).
+For the full API description, please read the [KWallet API JavaDoc](https://github.com/purejava/kdewallet/blob/de49821d3e3d9fe4be6155a70dc27af4e93b0e73/src/main/java/org/purejava/kwallet/KWallet.java).
 
 ## kdewallet 1.2.0 - asynchronous signal handling
 This release introduces asynchronous signal handling, [see below](https://github.com/purejava/kdewallet/wiki#from-kdewallet-120).
